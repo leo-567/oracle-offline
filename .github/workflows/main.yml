@@ -1,0 +1,20 @@
+name: Fetch Oracle XE 21c Slim
+on:
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save Oracle Image
+        run: |
+          docker pull gvenzl/oracle-xe:21-slim
+          docker save gvenzl/oracle-xe:21-slim -o oracle-xe-21-slim.tar
+          ls -lh oracle-xe-21-slim.tar
+
+      - name: Upload as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: oracle-xe-21-slim
+          path: oracle-xe-21-slim.tar
+          retention-days: 7
