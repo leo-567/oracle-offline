@@ -17,4 +17,5 @@ jobs:
         with:
           name: oracle-xe-21-slim
           path: oracle-xe-21-slim.tar
+          compression: none
           retention-days: 7
